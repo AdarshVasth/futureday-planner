@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f1ea">
+  <meta name="description" content="Turn a long-term goal into a visual plan you can review today.">
+  <title>Future Day — make the long view visible</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#top" aria-label="Future Day home"><span class="brand-mark">F</span><span>future day<span class="brand-dot">.</span></span></a>
+      <div class="side-label">YOUR WORKSPACE</div>
+      <nav class="side-nav" aria-label="Main navigation">
+        <a class="nav-link active" href="#planner"><span class="nav-icon">◷</span>Day view</a>
+        <a class="nav-link" href="#path"><span class="nav-icon">↗</span>Year path</a>
+        <a class="nav-link" href="#recall"><span class="nav-icon">⌁</span>Recall ritual</a>
+      </nav>
+      <div class="sidebar-note"><span class="note-orb"></span><div><b>One year. One clear view.</b><p>See the path, then choose today's next step.</p></div></div>
+      <div class="sidebar-bottom"><span class="avatar">A</span><span>Personal plan</span><span class="more">···</span></div>
+    </aside>
+
+    <main id="top" class="main-content">
+      <header class="topbar"><div><span class="crumb">PLANNING STUDIO</span><span class="crumb-sep">/</span><span class="crumb-current">Day view</span></div><div class="top-actions"><span class="today-pill"><span></span>YOUR FUTURE, MADE VISIBLE</span><button class="icon-button" id="resetButton" title="Reset demo plan" aria-label="Reset demo plan">↻</button></div></header>
+
+      <section class="hero" id="planner">
+        <div class="hero-copy"><div class="eyebrow"><span class="eyebrow-line"></span>THE LONG VIEW, IN A MOMENT</div><h1>Make a year<br>feel <em>within reach.</em></h1><p class="hero-text">Turn a distant goal into a visual path, rehearse the next milestone, and leave with one action for today.</p><div class="hero-meta"><span class="hero-meta-icon">✳</span><span>Not a prediction. A way to prepare.</span></div></div>
+        <div class="hero-art" aria-label="Illustration of a year-long path coming into focus">
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div>
+          <div class="orbit-center"><span class="center-kicker">YOUR NEXT</span><strong>12</strong><span class="center-bottom">MONTHS</span></div>
+          <span class="orbit-tag tag-one">01 · BEGIN</span><span class="orbit-tag tag-two">06 · BUILD</span><span class="orbit-tag tag-three">12 · ARRIVE</span>
+          <span class="orbit-spark spark-one">✳</span><span class="orbit-spark spark-two">·</span><span class="orbit-spark spark-three">✦</span>
+          <div class="art-caption"><span class="caption-dot"></span>52 WEEKS · ONE VIEW</div>
+        </div>
+      </section>
+
+      <div class="section-heading"><div><div class="eyebrow">START WITH THE FUTURE</div><h2>What do you want to be ready for?</h2></div><span class="step-count">01 <i>/</i> 03</span></div>
+
+      <section class="workspace-grid">
+        <article class="goal-card card" aria-labelledby="goalHeading">
+          <div class="card-head"><div><span class="card-index">A</span><h3 id="goalHeading">Name your destination</h3></div><span class="sparkle">✳</span></div>
+          <label class="field-label" for="goalInput">A goal worth preparing for</label>
+          <input id="goalInput" class="text-input" maxlength="80" value="Feel ready for campus placements" placeholder="e.g. Feel ready for campus placements">
+          <div class="field-row">
+            <div class="field-group"><label class="field-label" for="horizonSelect">Time horizon</label><div class="select-wrap"><select id="horizonSelect"><option value="12">12 months</option><option value="6">6 months</option><option value="3">3 months</option></select><span>⌄</span></div></div>
+            <div class="field-group"><label class="field-label" for="hoursInput">Time you can give weekly</label><div class="number-wrap"><input id="hoursInput" type="number" min="1" max="14" value="4"><span>hrs / week</span></div></div>
+          </div>
+          <button class="primary-button" id="buildButton">Build my future view <span>↗</span></button>
+          <div class="privacy-line"><span>⌑</span> Your plan stays in this browser.</div>
+        </article>
+
+        <article class="preview-card card" id="path">
+          <div class="preview-top"><div><div class="eyebrow">YOUR YEAR, COMPRESSED</div><h3 id="previewTitle">A year of small moves</h3></div><span class="view-chip"><span class="pulse"></span>LIVE PREVIEW</span></div>
+          <div class="year-ruler"><span>NOW</span><div class="ruler-line"><span class="ruler-node node-now"></span><span class="ruler-node node-mid"></span><span class="ruler-node node-end"></span><i></i></div><span id="rulerEnd">12 MO</span></div>
+          <div id="milestoneList" class="milestone-list" aria-live="polite"></div>
+          <div class="preview-footer"><span class="footer-orbit">◎</span><span id="previewFootnote">A year is easier to hold when you can see its shape.</span></div>
+        </article>
+      </section>
+
+      <section class="lower-grid">
+        <article class="model-card card">
+          <div class="model-top"><div><div class="eyebrow">A SMALL ML EXPERIMENT</div><h3>Is this pace manageable?</h3></div><span class="ml-badge">ML / 01</span></div>
+          <p class="model-description">A demo model compares weekly time, session size, consistency and confidence to estimate whether the plan feels sustainable.</p>
+          <div class="sliders">
+            <label class="slider-row"><span>Session length</span><input id="taskSlider" type="range" min="15" max="120" value="30"><output id="taskValue">30 min</output></label>
+            <label class="slider-row"><span>Weekly consistency</span><input id="consistencySlider" type="range" min="20" max="100" value="70"><output id="consistencyValue">70%</output></label>
+            <label class="slider-row"><span>Confidence today</span><input id="confidenceSlider" type="range" min="20" max="100" value="65"><output id="confidenceValue">65%</output></label>
+          </div>
+          <div class="model-result"><div class="result-ring" id="resultRing"><span id="probability">—</span></div><div><b id="modelAdvice">Adjust the sliders to see a demo estimate.</b><p id="modelLimit">Generated training examples only; this isn't a personal forecast.</p></div></div>
+        </article>
+        <article class="recall-card card" id="recall">
+          <div class="recall-illustration"><div class="recall-sun"></div><div class="recall-window"><div class="window-path"></div><span class="window-star">✦</span></div><span class="recall-spark">✳</span></div>
+          <div class="eyebrow">A 60-SECOND RECALL RITUAL</div><h3>Picture it. Then retrieve it.</h3><p>Look at one milestone, picture the setting where you'll do it, then hide the plan and recall your next action.</p>
+          <button id="ritualButton" class="secondary-button">Start the ritual <span>→</span></button>
+          <div class="ritual-prompt" id="ritualPrompt" aria-live="polite">Take one slow breath. What is the smallest next action you can remember?</div>
+        </article>
+      </section>
+
+      <footer class="footer"><span>FUTURE DAY <span class="brand-dot">·</span> A PLANNING EXPERIMENT</span><span>Make the next step visible.</span></footer>
+    </main>
+  </div>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

@@ -1,9 +1,7 @@
 """A small, explainable ML demo trained on generated planning examples.
 
-
 The model is for demonstrating a workflow, not for making validated forecasts
 about a real person's behavior. Its training labels are synthetic.
-
 
 """
 
